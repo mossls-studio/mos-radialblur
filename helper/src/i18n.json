@@ -1,0 +1,61 @@
+{
+  "category": {
+    "zh": "MOS 模糊",
+    "en": "MOS Blur"
+  },
+  "name": {
+    "zh": "mos_径向模糊",
+    "en": "mos_radialblur"
+  },
+  "description": {
+    "zh": "高速径向模糊效果：支持缩放、旋转与螺旋混合三种模式，内置交错梯度噪声抖动消除低采样色带，支持中心保护半径、边缘环绕模式与自动画布扩展（预乘 RGBA / HDR 无损）。",
+    "en": "High-speed radial blur effect supporting Zoom, Spin, and Combined spiral modes with deterministic interleaved gradient noise dithering, center protection radius, edge wrap modes, and automatic canvas padding (premultiplied RGBA / HDR safe)."
+  },
+  "groups": {
+    "缩放": { "zh": "缩放", "en": "Zoom" },
+    "旋转": { "zh": "旋转", "en": "Spin" },
+    "质量与边缘": { "zh": "质量与边缘", "en": "Quality & Edges" },
+    "输出": { "zh": "输出", "en": "Output" }
+  },
+  "params": {
+    "mode": {
+      "name": { "zh": "模糊模式", "en": "Blur Mode" },
+      "options": {
+        "zh": ["缩放", "旋转", "混合"],
+        "en": ["Zoom", "Spin", "Combined"]
+      }
+    },
+    "center": { "name": { "zh": "中心点", "en": "Center" } },
+    "amount": { "name": { "zh": "缩放强度 %", "en": "Zoom Amount %" } },
+    "zoom_direction": {
+      "name": { "zh": "缩放方向", "en": "Zoom Direction" },
+      "options": {
+        "zh": ["居中双向", "向内收缩", "向外放射"],
+        "en": ["Centered", "In", "Out"]
+      }
+    },
+    "spin_angle": { "name": { "zh": "旋转角度 (°)", "en": "Spin Angle (°)" } },
+    "spin_direction": {
+      "name": { "zh": "旋转方向", "en": "Spin Direction" },
+      "options": {
+        "zh": ["居中双向", "顺时针", "逆时针"],
+        "en": ["Centered", "CW", "CCW"]
+      }
+    },
+    "samples": { "name": { "zh": "采样数", "en": "Samples" } },
+    "jitter": { "name": { "zh": "抖动去色带 %", "en": "Dither Jitter %" } },
+    "center_protect": { "name": { "zh": "中心保护半径 px", "en": "Center Protect px" } },
+    "center_feather": { "name": { "zh": "保护过渡 %", "en": "Protect Feather %" } },
+    "wrap_mode": {
+      "name": { "zh": "边缘模式", "en": "Wrap Mode" },
+      "options": {
+        "zh": ["透明 (Transparent)", "边缘延展 (Clamp)", "镜像 (Mirror)"],
+        "en": ["Transparent", "Clamp", "Mirror"]
+      }
+    },
+    "falloff": { "name": { "zh": "权重衰减 %", "en": "Falloff %" } },
+    "mix": { "name": { "zh": "混合 %", "en": "Mix %" } },
+    "expand_bounds": { "name": { "zh": "扩展画布边界", "en": "Expand Bounds" } },
+    "preserve_alpha": { "name": { "zh": "保留原始 Alpha", "en": "Preserve Alpha" } }
+  }
+}
