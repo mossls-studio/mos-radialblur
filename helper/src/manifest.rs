@@ -22,9 +22,9 @@ pub const I_CENTER_PROTECT: usize = 9;
 pub const I_CENTER_FEATHER: usize = 10;
 pub const I_WRAP_MODE: usize = 11;
 pub const I_FALLOFF: usize = 12;
-pub const I_MIX: usize = 13;
-pub const I_EXPAND_BOUNDS: usize = 14;
-pub const I_PRESERVE_ALPHA: usize = 15;
+pub const I_EXPAND_BOUNDS: usize = 13;
+pub const I_PRESERVE_ALPHA: usize = 14;
+pub const I_MIX: usize = 15;
 #[allow(dead_code)]
 pub const FLAT_LEN: usize = 16;
 
@@ -43,13 +43,15 @@ pub fn manifest() -> Value {
                 "name": "模糊模式",
                 "type": "popup",
                 "options": ["缩放", "旋转", "混合"],
-                "default": 0
+                "default": 0,
+                "group": "基础"
             },
             {
                 "id": "center",
                 "name": "中心点",
                 "type": "point",
-                "default": [0.5, 0.5]
+                "default": [0.5, 0.5],
+                "group": "基础"
             },
             {
                 "id": "amount",
@@ -161,18 +163,6 @@ pub fn manifest() -> Value {
                 "group": "质量与边缘"
             },
             {
-                "id": "mix",
-                "name": "混合 %",
-                "type": "slider",
-                "default": 100.0,
-                "min": 0.0,
-                "max": 100.0,
-                "sliderMin": 0.0,
-                "sliderMax": 100.0,
-                "decimals": 1,
-                "group": "输出"
-            },
-            {
                 "id": "expand_bounds",
                 "name": "扩展画布边界",
                 "type": "checkbox",
@@ -184,6 +174,18 @@ pub fn manifest() -> Value {
                 "name": "保留原始 Alpha",
                 "type": "checkbox",
                 "default": false,
+                "group": "输出"
+            },
+            {
+                "id": "mix",
+                "name": "混合 %",
+                "type": "slider",
+                "default": 100.0,
+                "min": 0.0,
+                "max": 100.0,
+                "sliderMin": 0.0,
+                "sliderMax": 100.0,
+                "decimals": 1,
                 "group": "输出"
             }
         ]
@@ -297,9 +299,9 @@ mod tests {
             ("center_feather", I_CENTER_FEATHER, 1),
             ("wrap_mode", I_WRAP_MODE, 1),
             ("falloff", I_FALLOFF, 1),
-            ("mix", I_MIX, 1),
             ("expand_bounds", I_EXPAND_BOUNDS, 1),
             ("preserve_alpha", I_PRESERVE_ALPHA, 1),
+            ("mix", I_MIX, 1),
         ];
         for (p, (id, exp_idx, width)) in params.iter().zip(expected_slots.iter()) {
             assert_eq!(p["id"].as_str().unwrap(), *id);

@@ -12,6 +12,7 @@
     "en": "High-speed radial blur effect supporting Zoom, Spin, and Combined spiral modes with deterministic interleaved gradient noise dithering, center protection radius, edge wrap modes, and automatic canvas padding (premultiplied RGBA / HDR safe)."
   },
   "groups": {
+    "基础": { "zh": "基础", "en": "Basic" },
     "缩放": { "zh": "缩放", "en": "Zoom" },
     "旋转": { "zh": "旋转", "en": "Spin" },
     "质量与边缘": { "zh": "质量与边缘", "en": "Quality & Edges" },

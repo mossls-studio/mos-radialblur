@@ -56,9 +56,9 @@ IDX = {
     "center_feather": 10,
     "wrap_mode": 11,
     "falloff": 12,
-    "mix": 13,
-    "expand_bounds": 14,
-    "preserve_alpha": 15,
+    "expand_bounds": 13,
+    "preserve_alpha": 14,
+    "mix": 15,
 }
 
 
@@ -136,9 +136,9 @@ def make_params(cx, cy, **overrides):
         50.0,                  # 10: center_feather
         float(WRAP_TRANSPARENT),  # 11: wrap_mode
         0.0,                   # 12: falloff
-        100.0,                 # 13: mix
-        1.0,                   # 14: expand_bounds
-        0.0,                   # 15: preserve_alpha
+        1.0,                   # 13: expand_bounds
+        0.0,                   # 14: preserve_alpha
+        100.0,                 # 15: mix
     ]
     for k, v in overrides.items():
         p[IDX[k]] = float(v)
